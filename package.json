@@ -1,0 +1,1 @@
+{"name":"motion-bounce","private":true,"scripts":{"start":"remotion studio index.jsx","render":"remotion render index.jsx Motion out/motion.mp4"},"dependencies":{"@remotion/cli":"4.0.552","@resvg/resvg-js":"2.6.2","esbuild":"0.28.2","react":"19.3.1","react-dom":"19.3.1","remotion":"4.0.552"}}
