@@ -19,17 +19,17 @@ export function ChapterFrame({part,title,f}){
 export function MotionFrame({frame}){
  const f=frame%200, reverse=f>=190;
  const fg=reverse?"black":"white";
- const stops=[[39,412,-72,0],[58,521,305,230],[71,607,302,410],[84,687,302,570],[97,773,302,740],[110,860,302,915],[153,385,362,1440],[162,385,346,1440],[169,385,362,1440]];
+ const stops=[[39,412,-72,0],[58,530,267,230],[71,627,267,410],[84,689,267,570],[97,762,267,740],[110,866,267,915],[153,414,362,1440],[162,414,346,1440],[169,414,362,1440]];
  const j=Math.max(1,stops.findIndex(s=>s[0]>=Math.min(f,169)));
  const [a,x,y,r]=stops[j-1], [b,X,Y,R]=stops[j], t=clamp((f-a)/(b-a));
  const pos=x+(X-x)*t, h=y+(Y-y)*t-arc(t)*(j===6?230:j<6?76:0);
  const letters=<g fontFamily="Arial Black,Arial,sans-serif" fontWeight="1000" fontSize="127" textAnchor="middle" strokeLinejoin="round">
- {Array.from("OTION").map((c,i)=><text key={i} x={stops[i+1][1]} y="407" opacity={clamp((f-23-4*i)/5)} fill={f>=stops[i+1][0]?fg:"none"} stroke={fg} strokeWidth={f>=stops[i+1][0]?6:1}>{c}</text>)}
- <text y="45" transform={`translate(${pos} ${h}) rotate(${r+(R-r)*t})`} fill={fg} stroke={fg} strokeWidth="6">M</text>
+ {Array.from("OTION").map((c,i)=><text key={i} transform={`translate(${stops[i+1][1]} 409) scale(${[1,.95,.72,1,.91][i]} 1.10)`} opacity={clamp((f-23-4*i)/5)} fill={f>=stops[i+1][0]?fg:"none"} stroke={fg} strokeWidth={f>=stops[i+1][0]?2:1}>{c}</text>)}
+ <text y="45" transform={`translate(${pos} ${h}) rotate(${r+(R-r)*t}) scale(${.56+.42*clamp((f-110)/43)} ${.56+.54*clamp((f-110)/43)})`} fill={fg} stroke={fg} strokeWidth="2">M</text>
  </g>;
  return <svg viewBox="0 0 1280 720" width="100%" height="100%"><rect width="1280" height="720" fill={reverse?"white":"black"}/>
- <defs><linearGradient id="fade" x2="0%" y2="100%"><stop stopColor="white" stopOpacity=".34"/><stop offset="1" stopColor="white" stopOpacity="0"/></linearGradient><mask id="reflection"><rect x="0" y="413" width="1280" height="96" fill="url(#fade)"/></mask></defs>
+ <defs><linearGradient id="fade" x2="0%" y2="100%"><stop stopColor="white" stopOpacity=".34"/><stop offset="1" stopColor="white" stopOpacity="0"/></linearGradient><mask id="reflection"><rect x="0" y="410" width="1280" height="96" fill="url(#fade)"/></mask></defs>
  <line x1={-580+1004*clamp(f/22)} x2={424*clamp(f/22)} y1="407" y2="407" stroke="white" strokeWidth="2" opacity={clamp((31-f)/6)}/>
- {letters}{!reverse&&<g mask="url(#reflection)"><g transform="translate(0 824) scale(1 -1)">{letters}</g></g>}
+ {letters}{!reverse&&<g mask="url(#reflection)"><g transform="translate(0 820) scale(1 -1)">{letters}</g></g>}
  </svg>
 }

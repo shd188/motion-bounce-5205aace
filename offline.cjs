@@ -14,11 +14,11 @@ async function render(i){
  for(let f=0; f<(i?30:486);f++){
  const el=React.createElement(i?ChapterFrame:MotionFrame,{frame:f,f,part:i,title:["","输入","执行","输出"][i]});
  const svg=renderToStaticMarkup(el).replace('width="100%" height="100%"','xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"');
- const pixels=new Resvg(svg,{font:{fontFiles:process.env.CJK?[process.env.CJK]:[],defaultFontFamily:"Arial"}}).render().pixels;
+ const pixels=new Resvg(svg,{font:{loadSystemFonts:!process.env.MOTION_FONT,fontFiles:[process.env.CJK,process.env.MOTION_FONT].filter(Boolean),defaultFontFamily:"Arial"}}).render().pixels;
  if(!enc.stdin.write(pixels))await once(enc.stdin,"drain");
  }
  enc.stdin.end();if((await done)[0]!==0)throw Error(id);
  console.log(id,"complete");
 }
 fs.mkdirSync("out",{recursive:true});
-(async()=>{for(const i of [1,2,3,0]) await render(i)})();
+(async()=>{for(const i of (process.argv.includes("--motion-only")?[0]:[1,2,3,0])) await render(i)})();
